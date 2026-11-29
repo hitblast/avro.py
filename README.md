@@ -62,7 +62,7 @@ For a single block of text, use `avro.parse()`:
 import avro
 
 # Our dummy text.
-dummy = 'ami banglay gan gai.'
+dummy = "ami banglay gan gai."
 
 # Parse a single string.
 parsed = avro.parse(dummy)
@@ -72,7 +72,7 @@ print(parsed)  # আমি বাংলায় গান গাই।
 If you have multiple strings, use `avro.parse_iter()` to get a list of parsed results:
 
 ```python
-texts = ['ami banglay gan gai.', 'tumi kOthay zao?']
+texts = ["ami banglay gan gai.", "tumi kOthay zao?"]
 parsed_list = avro.parse_iter(texts)
 print(parsed_list)  # ['আমি বাংলায় গান গাই।', 'তুমি কোথায় যাও?']
 ```
@@ -96,7 +96,7 @@ print(bijoy_text)  # Avwg evsjvh় Mvb MvB।
 To convert multiple strings at once, use `avro.to_bijoy_iter()`:
 
 ```python
-bijoy_list = avro.to_bijoy_iter(['আমি বাংলায় গান গাই।', 'তুমি কোথায় যাও?'])
+bijoy_list = avro.to_bijoy_iter(["আমি বাংলায় গান গাই।", "তুমি কোথায় যাও?"])
 print(bijoy_list)  # ['Avwg evsjvh় Mvb MvB।', 'tvmf wkrwb‡¶ jd?']
 ```
 
@@ -110,7 +110,9 @@ print(unicode_text)  # আমি বাংলায় গান গাই।
 For multiple strings, use `avro.to_unicode_iter()`:
 
 ```python
-unicode_list = avro.to_unicode_iter(['Avwg evsjvh় Mvb MvB।', 'tvmf wkrwb‡¶ jd?'])
+unicode_list = avro.to_unicode_iter(
+    ["Avwg evsjvh় Mvb MvB।", "tvmf wkrwb‡¶ jd?"]
+)
 print(unicode_list)  # ['আমি বাংলায় গান গাই।', 'তুমি কোথায় যাও?']
 ```
 
@@ -129,7 +131,7 @@ print(reversed_text)  # ami banglay gan gai.
 To reverse multiple strings at once, use `avro.reverse_iter()`:
 
 ```python
-rev_list = avro.reverse_iter(['আমি বাংলায় গান গাই।', 'তুমি কোথায় যাও?'])
+rev_list = avro.reverse_iter(["আমি বাংলায় গান গাই।", "তুমি কোথায় যাও?"])
 print(rev_list)  # ['ami banglay gan gai.', 'tumi kothay zaw?']
 ```
 

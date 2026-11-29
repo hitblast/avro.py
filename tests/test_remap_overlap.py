@@ -29,9 +29,7 @@ OVERLAPPING_WORDS = [
 
 
 @pytest.mark.parametrize(("english", "bengali"), OVERLAPPING_WORDS)
-def test_parse_overlapping_remapped_words(
-    english: str, bengali: str
-) -> None:
+def test_parse_overlapping_remapped_words(english: str, bengali: str) -> None:
     """The longest matching exception wins when parsing English text."""
 
     assert avro.parse(english) == bengali
