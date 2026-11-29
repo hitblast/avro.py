@@ -71,10 +71,10 @@ def find_in_remap(text: str, *, reversed: bool = False) -> tuple[str, bool]:
     for remap_k, remap_v in remap_items:
         if reversed:
             pattern = re.compile(re.escape(remap_k), re.IGNORECASE)
-            text = pattern.sub(lambda m: "<rm>" + remap_v + "</rm>", text)
+            text = pattern.sub(lambda _, v=remap_v: "<rm>" + v + "</rm>", text)
         else:
             pattern = re.compile(re.escape(remap_v.lower()), re.IGNORECASE)
-            text = pattern.sub(lambda m: "<rm>" + remap_k + "</rm>", text)
+            text = pattern.sub(lambda _, k=remap_k: "<rm>" + k + "</rm>", text)
 
     segments = re.split(r"(<rm>.*?</rm>)", text)
     manual_required = any(
@@ -139,7 +139,7 @@ def match_patterns(
         "matched": False,
         "found": None,
         "replaced": fixed_text[cur],
-        "rules": None if rule else None,
+        "rules": None,
     }
 
 
