@@ -27,6 +27,17 @@ PATTERNS = DICT["avro"]["patterns"]
 NON_RULE_PATTERNS = [p for p in PATTERNS if "rules" not in p]
 RULE_PATTERNS = [p for p in PATTERNS if "rules" in p]
 
+# Some remapped words contain another remapped word, e.g. "Driver" holds
+# "Drive" and "Gaming" holds "Game". Replacing the shorter one first leaves
+# the rest of the longer word to the phonetic parser and produces wrong
+# output. Always match the longest side of a pair first in both directions.
+_REMAP_FORWARD = sorted(
+    AVRO_EXCEPTIONS.items(), key=lambda pair: len(pair[1]), reverse=True
+)
+_REMAP_REVERSE = sorted(
+    AVRO_EXCEPTIONS.items(), key=lambda pair: len(pair[0]), reverse=True
+)
+
 
 # ---
 
@@ -56,7 +67,9 @@ def find_in_remap(text: str, *, reversed: bool = False) -> tuple[str, bool]:
         2. Whether manual intervention is required.
     """
 
-    for key, value in AVRO_EXCEPTIONS.items():
+    remap_items = _REMAP_REVERSE if reversed else _REMAP_FORWARD
+
+    for key, value in remap_items:
         if reversed:
             pattern = re.compile(re.escape(key), re.IGNORECASE)
             text = pattern.sub(lambda m: "<rm>" + value + "</rm>", text)
