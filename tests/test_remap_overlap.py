@@ -16,7 +16,6 @@ import pytest
 import avro
 from avro.core.config import AVRO_EXCEPTIONS
 
-
 # A remapped word can contain another remapped word ("Driver" contains
 # "Drive", "Gaming" contains "Game", and so on). The shorter word must not be
 # replaced first, or the leftover fragment is parsed phonetically instead.

@@ -3,6 +3,7 @@
 
 # Import local modules.
 from functools import lru_cache
+
 from avro.core import config
 
 

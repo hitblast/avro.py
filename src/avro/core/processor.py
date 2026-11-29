@@ -6,6 +6,12 @@ import contextlib
 import re
 from functools import lru_cache
 
+from ..resources import DICT
+from ..resources.dictionary import (
+    PatternDict,
+    PatternRule,
+    PatternRuleMatch,
+)
 from . import validate
 from .config import (
     AVRO_EXCEPTIONS,
@@ -14,13 +20,6 @@ from .config import (
     AVRO_SHONGKHA,
     AVRO_SHORBORNO,
 )
-from ..resources import DICT
-from ..resources.dictionary import (
-    PatternDict,
-    PatternRule,
-    PatternRuleMatch,
-)
-
 
 # Setup pattern variables for matching.
 PATTERNS = DICT["avro"]["patterns"]
@@ -69,13 +68,13 @@ def find_in_remap(text: str, *, reversed: bool = False) -> tuple[str, bool]:
 
     remap_items = _REMAP_REVERSE if reversed else _REMAP_FORWARD
 
-    for key, value in remap_items:
+    for remap_k, remap_v in remap_items:
         if reversed:
-            pattern = re.compile(re.escape(key), re.IGNORECASE)
-            text = pattern.sub(lambda m: "<rm>" + value + "</rm>", text)
+            pattern = re.compile(re.escape(remap_k), re.IGNORECASE)
+            text = pattern.sub(lambda m: "<rm>" + remap_v + "</rm>", text)
         else:
-            pattern = re.compile(re.escape(value.lower()), re.IGNORECASE)
-            text = pattern.sub(lambda m: "<rm>" + key + "</rm>", text)
+            pattern = re.compile(re.escape(remap_v.lower()), re.IGNORECASE)
+            text = pattern.sub(lambda m: "<rm>" + remap_k + "</rm>", text)
 
     segments = re.split(r"(<rm>.*?</rm>)", text)
     manual_required = any(
@@ -234,7 +233,7 @@ def reverse_with_rules(
 
     with contextlib.suppress(IndexError):
         if (fixed_text[cursor + 1] in AVRO_KAR) or (
-            fixed_text[cursor + 2] in AVRO_KAR and not cursor == 0
+            fixed_text[cursor + 2] in AVRO_KAR and cursor != 0
         ):
             added_suffix = ""
 
@@ -343,39 +342,36 @@ def process_match(
     # Let the matching begin!
     if scope == "punctuation":
         if (
-            not (
-                (chk < 0 and match_type == "prefix")
-                or (chk >= len(fixed_text) and match_type == "suffix")
-                or validate.is_punctuation(fixed_text[chk])
-            )
-            != negative
-        ):
+            chk < 0
+            and match_type == "prefix"
+            or chk >= len(fixed_text)
+            and match_type == "suffix"
+            or validate.is_punctuation(fixed_text[chk])
+        ) == negative:
             replace = False
 
     elif scope == "vowel":
         if (
-            not (
-                (
-                    (chk >= 0 and match_type == "prefix")
-                    or (chk < len(fixed_text) and match_type == "suffix")
-                )
-                and validate.is_vowel(fixed_text[chk])
+            (
+                chk >= 0
+                and match_type == "prefix"
+                or chk < len(fixed_text)
+                and match_type == "suffix"
             )
-            != negative
-        ):
+            and validate.is_vowel(fixed_text[chk])
+        ) == negative:
             replace = False
 
     elif scope == "consonant":
         if (
-            not (
-                (
-                    (chk >= 0 and match_type == "prefix")
-                    or (chk < len(fixed_text) and match_type == "suffix")
-                )
-                and validate.is_consonant(fixed_text[chk])
+            (
+                chk >= 0
+                and match_type == "prefix"
+                or chk < len(fixed_text)
+                and match_type == "suffix"
             )
-            != negative
-        ):
+            and validate.is_consonant(fixed_text[chk])
+        ) == negative:
             replace = False
 
     elif scope == "exact":
@@ -552,7 +548,7 @@ def rearrange_bijoy_text(text: str) -> str:
             j = 1
             part = ""
             while validate.is_bangla_banjonborno(text[i + j]):
-                if validate.is_bangla_halant((part := text[i + j + 1])):
+                if validate.is_bangla_halant(part := text[i + j + 1]):
                     j += 2
                 else:
                     break

@@ -119,7 +119,7 @@ async def test_patterns_with_rules_svaravarna() -> None:
         "ঈ": "I",
         "উ": "u",
         "ঊ": "oo",
-        "ঊ": "U",  # noqa: F601
+        "ঊ": "U",
         "এ": "e",
         "ঐ": "OI",
         "ও": "O",
