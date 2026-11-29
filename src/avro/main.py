@@ -10,11 +10,10 @@ Licensed under the terms of the MIT OR Apache-2.0 License.
 # Imports.
 import asyncio
 import re
-from collections.abc import Generator, Iterable
+from collections.abc import Callable, Generator, Iterable
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from itertools import chain
-from typing import Callable
 
 from .core import processor, validate
 from .core.config import BIJOY_MAP, BIJOY_MAP_REVERSE

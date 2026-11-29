@@ -1,6 +1,6 @@
 [project]
 name = "avro-py"
-version = "2025.11.3"
+version = "2026.11.29"
 description = "A modern Pythonic implementation of Avro Phonetic."
 readme = "README.md"
 license = "MIT OR Apache-2.0"
