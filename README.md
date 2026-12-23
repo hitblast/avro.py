@@ -81,7 +81,7 @@ Alternatively, set the `bijoy` flag to `True` for receiving the output in the [B
 
 ```python
 bijoy_output = avro.parse(dummy, bijoy=True)
-# Output: Avwg evsjvh় Mvb MvB।
+# Output: Avwg evsjvq Mvb MvB|
 ```
 
 ### Conversions
@@ -90,20 +90,20 @@ To convert a single Bengali string (Avro/Unicode) to the Bijoy Keyboard format:
 
 ```python
 bijoy_text = avro.to_bijoy("আমি বাংলায় গান গাই।")
-print(bijoy_text)  # Avwg evsjvh় Mvb MvB।
+print(bijoy_text)  # Avwg evsjvq Mvb MvB|
 ```
 
 To convert multiple strings at once, use `avro.to_bijoy_iter()`:
 
 ```python
 bijoy_list = avro.to_bijoy_iter(["আমি বাংলায় গান গাই।", "তুমি কোথায় যাও?"])
-print(bijoy_list)  # ['Avwg evsjvh় Mvb MvB।', 'tvmf wkrwb‡¶ jd?']
+print(bijoy_list)  # ['Avwg evsjvq Mvb MvB|', 'Zywg ‡Kv_vq hvI?']
 ```
 
 On the contrary, to convert a single Bijoy string back to Unicode Bengali:
 
 ```python
-unicode_text = avro.to_unicode("Avwg evsjvh় Mvb MvB।")
+unicode_text = avro.to_unicode("Avwg evsjvq Mvb MvB|")
 print(unicode_text)  # আমি বাংলায় গান গাই।
 ```
 
@@ -111,7 +111,7 @@ For multiple strings, use `avro.to_unicode_iter()`:
 
 ```python
 unicode_list = avro.to_unicode_iter(
-    ["Avwg evsjvh় Mvb MvB।", "tvmf wkrwb‡¶ jd?"]
+    ["Avwg evsjvq Mvb MvB|", "Zywg ‡Kv_vq hvI?"]
 )
 print(unicode_list)  # ['আমি বাংলায় গান গাই।', 'তুমি কোথায় যাও?']
 ```
