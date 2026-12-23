@@ -429,32 +429,32 @@ def rearrange_unicode_text(text: str) -> str:
             chars[i - j], chars[i] = chars[i], chars[i - j]
             barrier = i + 1
 
+        # Reph: "র্" moves after the consonant cluster that follows it.
         if (
-            i < length - 1
+            0 < i < length - 1
             and validate.is_bangla_halant(chars[i])
             and chars[i - 1] == "র"
             and not validate.is_bangla_halant(chars[i - 2])
+            and validate.is_bangla_banjonborno(chars[i + 1])
         ):
             j = 1
-            found_pre_kar = 0
+            while (
+                i + j + 2 < length
+                and validate.is_bangla_halant(chars[i + j + 1])
+                and validate.is_bangla_banjonborno(chars[i + j + 2])
+            ):
+                j += 2
 
-            while True:
-                if validate.is_bangla_banjonborno(chars[i + j]):
-                    if validate.is_bangla_halant(chars[i + j + 1]):
-                        j += 2
-                    elif validate.is_bangla_prekar(chars[i + j + 1]):
-                        found_pre_kar = 1
-                        break
-                else:
-                    break
+            found_pre_kar = i + j + 1 < length and validate.is_bangla_prekar(
+                chars[i + j + 1]
+            )
 
-            chars = (
-                chars[: i - 1]
-                + [chars[i + j + 1]]
+            # A pre-kar after the cluster goes in front of it.
+            end = i + j + 1 + found_pre_kar
+            chars[i - 1 : end] = (
+                chars[i + j + 1 : end]
                 + chars[i + 1 : i + j + 1]
-                + [chars[i - 1]]
-                + [chars[i]]
-                + chars[i + j + found_pre_kar + 1 :]
+                + chars[i - 1 : i + 1]
             )
             i += j + found_pre_kar
             barrier = i + 1
