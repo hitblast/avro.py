@@ -381,3 +381,63 @@ def test_conversion_bijoy_nukta_letters(letter: str, expected: str) -> None:
     """
 
     assert avro.to_bijoy(letter + "\u09bc") == expected
+
+
+# Written with escapes so that editors cannot silently change the form.
+NUKTA_WORDS = [
+    # "meye": pre-kar before YYA.
+    ("\u09ae\u09c7\u09af\u09bc\u09c7", "\u2021g\u2021q"),
+    # "baRiye": both forms of the nukta letters in one word.
+    ("\u09ac\u09be\u09dc\u09bf\u09af\u09bc\u09c7", "evwo\u2021q"),
+    # "boRo": o-kar typed as two code points around RRA.
+    ("\u09ac\u09a1\u09bc\u09c7\u09be", "e\u2021ov"),
+    # "gaRhoi": oi-kar before RHA.
+    ("\u0997\u09be\u09a2\u09bc\u09c8", "Mv\u2030p"),
+]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("bengali", "bijoy"), NUKTA_WORDS)
+async def test_conversion_bijoy_nukta_words(bengali: str, bijoy: str) -> None:
+    """
+    Words with a nukta convert the same through every Bijoy entry point.
+    """
+
+    assert (
+        bijoy == avro.to_bijoy(bengali) == await avro.to_bijoy_async(bengali)
+    )
+    assert (
+        [bijoy]
+        == avro.to_bijoy_iter([bengali])
+        == await avro.to_bijoy_async_iter([bengali])
+    )
+
+
+@pytest.mark.parametrize(
+    "bengali",
+    [
+        "\u09ac\u09be\u09a1\u09bc\u09bf",
+        "\u0997\u09be\u09a2\u09bc",
+        "\u09ae\u09c7\u09af\u09bc\u09c7\u09b0\u09be",
+    ],
+)
+def test_conversion_bijoy_nukta_round_trip(bengali: str) -> None:
+    """
+    Converting to Bijoy and back keeps the letters, as single code points.
+    """
+
+    expected = (
+        bengali.replace("\u09a1\u09bc", "\u09dc")
+        .replace("\u09a2\u09bc", "\u09dd")
+        .replace("\u09af\u09bc", "\u09df")
+    )
+    assert avro.to_unicode(avro.to_bijoy(bengali)) == expected
+
+
+def test_parse_bijoy_nukta_exception() -> None:
+    """
+    Remapped words that contain letter + nukta convert to Bijoy too.
+    """
+
+    assert "\u09af\u09bc" in avro.parse("Malaysia")
+    assert avro.parse("Malaysia", bijoy=True) == "gvj\u2021qwkqv"
