@@ -39,6 +39,11 @@ def convert_in_time(words: list[str], seconds: float = 5) -> list[str]:
         ("বর্ষে", "e‡l©"),
         ("নির্দোষ", "wb‡`©vl"),
         ("দুর্যোগ", "`y‡h©vM"),
+        # A reph that has been moved stays where it is.
+        ("কর্মকর্তা", "Kg©KZ©v"),
+        ("কার্যক্রম", "Kvh©µg"),
+        # Two rephs next to each other both move.
+        ("দুর্ধর্ষ", "`ya©l©"),
         # Nothing to move the reph over.
         ("র্ ", "©"),
     ],
