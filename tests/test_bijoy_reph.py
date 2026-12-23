@@ -3,11 +3,21 @@
 
 # Import first-party Python modules.
 import threading
+import unicodedata
 
 # Import local modules.
 import pytest
 
 import avro
+
+# Common words with reph and no vowel sign that moves.
+COMMON_WORDS = """
+    অর্ক তর্ক সতর্ক কর্ম কর্তা কর্মকর্তা অর্থ অর্জন অর্পণ সর্বদা
+    সর্বনাশ পূর্ব পূর্ণ সূর্য কার্য কার্যক্রম আর্ত দুর্বল দুর্গম
+    দুর্ধর্ষ দর্শন বর্ণ বর্ষা বর্বর পর্যটন পর্যাপ্ত পর্দা পর্বত মার্চ
+    মূর্খ গর্ব চর্চা শর্ত স্বার্থপর আদর্শ স্বর্ণ দীর্ঘ তাৎপর্য আশ্চর্য
+    সর্ব
+""".split()  # noqa: SIM905
 
 
 def convert_in_time(words: list[str], seconds: float = 5) -> list[str]:
@@ -72,3 +82,15 @@ def test_conversion_bijoy_pre_kar(bengali: str, bijoy: str) -> None:
     """
 
     assert avro.to_bijoy(bengali) == bijoy
+
+
+def test_conversion_bijoy_common_words() -> None:
+    """
+    Common words with reph convert and come back.
+    """
+
+    for word, bijoy in zip(COMMON_WORDS, convert_in_time(COMMON_WORDS)):
+        back = avro.to_unicode(bijoy)
+        assert unicodedata.normalize("NFC", back) == unicodedata.normalize(
+            "NFC", word
+        )
