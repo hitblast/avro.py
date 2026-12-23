@@ -414,7 +414,8 @@ def rearrange_unicode_text(text: str) -> str:
     length = len(chars)
     barrier = 0
 
-    for i in range(length):
+    i = 0
+    while i < length:
         if validate.is_bangla_prekar(chars[i]):
             j = 1
 
@@ -434,7 +435,10 @@ def rearrange_unicode_text(text: str) -> str:
             0 < i < length - 1
             and validate.is_bangla_halant(chars[i])
             and chars[i - 1] == "র"
-            and not validate.is_bangla_halant(chars[i - 2])
+            # The halant of a reph that was just moved does not join "র".
+            and (
+                i - 1 == barrier or not validate.is_bangla_halant(chars[i - 2])
+            )
             and validate.is_bangla_banjonborno(chars[i + 1])
         ):
             j = 1
@@ -456,8 +460,11 @@ def rearrange_unicode_text(text: str) -> str:
                 + chars[i + 1 : i + j + 1]
                 + chars[i - 1 : i + 1]
             )
+            # Skip the moved reph so that it is not moved a second time.
             i += j + found_pre_kar
             barrier = i + 1
+
+        i += 1
 
     return "".join(chars)
 
