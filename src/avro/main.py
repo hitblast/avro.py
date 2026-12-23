@@ -271,6 +271,14 @@ def _convert_backend(text: str) -> str:
         The converted text.
     """
 
+    # NFC keeps RRA, RHA and YYA as letter + nukta (U+09BC), but BIJOY_MAP
+    # and the kar rearrangement expect the single code points.
+    text = (
+        text.replace("\u09a1\u09bc", "\u09dc")
+        .replace("\u09a2\u09bc", "\u09dd")
+        .replace("\u09af\u09bc", "\u09df")
+    )
+
     text = processor.rearrange_unicode_text(
         re.sub("ৌ", "ৌ", re.sub("ো", "ো", text))
     )

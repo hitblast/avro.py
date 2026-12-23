@@ -369,3 +369,15 @@ async def test_reverse_sentences() -> None:
         == await avro.reverse_async("Avwg evsjvi Mvb MvB|", from_bijoy=True)
         == avro.reverse("Avwg evsjvi Mvb MvB|", from_bijoy=True)
     )
+
+
+@pytest.mark.parametrize(
+    ("letter", "expected"),
+    [("\u09a1", "o"), ("\u09a2", "p"), ("\u09af", "q")],
+)
+def test_conversion_bijoy_nukta_letters(letter: str, expected: str) -> None:
+    """
+    RRA, RHA and YYA convert the same when written as letter + nukta.
+    """
+
+    assert avro.to_bijoy(letter + "\u09bc") == expected
