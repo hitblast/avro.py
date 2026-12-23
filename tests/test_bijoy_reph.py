@@ -54,3 +54,21 @@ def test_conversion_bijoy_reph(bengali: str, bijoy: str) -> None:
     """
 
     assert convert_in_time([bengali]) == [bijoy]
+
+
+@pytest.mark.parametrize(
+    ("bengali", "bijoy"),
+    [
+        ("শক্তি", "kw³"),
+        ("প্রেম", "‡c«g"),
+        ("সর্বশ্রেষ্ঠ", "me©‡k«ô"),
+        # A pre-kar with no consonant before it stays where it is.
+        ("িক", "wK"),
+    ],
+)
+def test_conversion_bijoy_pre_kar(bengali: str, bijoy: str) -> None:
+    """
+    A pre-kar is written in front of the whole conjunct.
+    """
+
+    assert avro.to_bijoy(bengali) == bijoy

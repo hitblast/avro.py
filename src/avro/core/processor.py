@@ -416,7 +416,7 @@ def rearrange_unicode_text(text: str) -> str:
 
     i = 0
     while i < length:
-        if validate.is_bangla_prekar(chars[i]):
+        if i > 0 and validate.is_bangla_prekar(chars[i]):
             j = 1
 
             while (
@@ -427,7 +427,8 @@ def rearrange_unicode_text(text: str) -> str:
             ):
                 j += 2
 
-            chars[i - j], chars[i] = chars[i], chars[i - j]
+            # The pre-kar goes in front of the whole conjunct.
+            chars[i - j : i + 1] = [chars[i]] + chars[i - j : i]
             barrier = i + 1
 
         # Reph: "র্" moves after the consonant cluster that follows it.
