@@ -173,7 +173,7 @@ $ source .venv/bin/activate
 $ uv sync --all-extras --dev
 
 # Build the project:
-$ uv build --verbose
+$ uv build
 ```
 
 In order to run the tests, you can use the following command:
